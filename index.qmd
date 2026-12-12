@@ -150,6 +150,15 @@ ggplot(q5, aes(x = reorder(airline_name, avg_delay),
   )
 ```
 
+```{r}
+q5 |>
+  arrange(desc(avg_delay)) |>
+  kable(
+    col.names = c("Airline", "Airport", "Average Delay (Minutes)"),
+    digits = 1
+  )
+```
+
 American Airlines recorded the highest airport-level average departure delay at South Bend International Airport (506.5 minutes), followed by Allegiant Air at Santa Maria Airport (226.4 minutes).
 
 Southwest Airlines had the lowest maximum airport-level average delay at 18.5 minutes. However, differences in flight frequency should be considered when interpreting these results.
@@ -204,6 +213,8 @@ q6b |>
 Weather was the leading cancellation reason at 125 airports, followed by carrier-related issues at 105 airports and National Air System issues at 12 airports. These findings suggest that weather and carrier-related disruptions were the most widespread leading causes of flight cancellations.
 
 *Note: Airports with tied leading cancellation reasons are represented in multiple categories.*
+
+[Download the full airport cancellation results (CSV)](data/Mini_Project_Sheneil_Mcknight_sjm224_problem6b.csv)
 
 ## Flight Activity and Trends
 

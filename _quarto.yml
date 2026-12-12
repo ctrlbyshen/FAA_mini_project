@@ -2,6 +2,12 @@ project:
   type: website
   output-dir: docs
 
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - "data/*.csv"
+
 website:
   title: "U.S. Airline On-Time Performance"
   navbar:
