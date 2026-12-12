@@ -1,10 +1,6 @@
 project:
   type: website
   output-dir: docs
-
-project:
-  type: website
-  output-dir: docs
   resources:
     - "data/*.csv"
 
@@ -26,4 +22,3 @@ execute:
   echo: false
   warning: false
   message: false
-
