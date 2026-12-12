@@ -1,0 +1,297 @@
+---
+title: "Understanding U.S. Airline Performance"
+subtitle: "An Analysis of Flight Delays, Cancellations, and Flight Activity"
+author: "Sheneil McKnight"
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(plotly)
+library(knitr)
+```
+
+## Introduction
+
+Airline delays and cancellations can disrupt travel plans, increase operational costs, and affect passenger satisfaction. This project examines U.S. airline on-time performance data to identify patterns in departure delays, cancellations, and daily flight activity.
+
+Using SQL for data extraction and R for visualization, the analysis explores differences in performance across airlines, airports, and days of the week.
+
+## Data Overview
+
+The data used in this project comes from the Airline On-Time Performance dataset published by the U.S. Department of Transportation's Bureau of Transportation Statistics (BTS).
+
+The analysis focuses on October 2023 and includes 598,968 flight records across 15 airlines. The dataset contains information on airlines, airports, flight dates, departure delays, and cancellations.
+
+SQL was used to extract and summarize the data from a MySQL database hosted on AWS RDS, while R was used to visualize the results and communicate key findings.
+
+**Data Source:** [Bureau of Transportation Statistics](https://www.transtats.bts.gov/)
+
+```{r}
+#| label: import-data
+#| include: false
+
+# Import SQL query results
+q1 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem1.csv")
+q2 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem2.csv")
+q3 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem3.csv")
+q4 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem4.csv")
+q5 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem5.csv")
+q6a <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem6a.csv")
+q6b <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem6b.csv")
+q7 <- read_csv("data/Mini_Project_Sheneil_Mcknight_sjm224_problem7.csv")
+```
+
+## Airline Departure Performance
+
+Departure delays provide insight into operational disruptions across airlines. This section compares the maximum departure delays and earliest departures recorded for each airline during October 2023.
+
+### Maximum Departure Delays
+
+```{r}
+#| label: max-departure-delay
+#| fig-width: 10
+#| fig-height: 6
+
+ggplot(q1, aes(x = reorder(airline_name, max_delay),
+               y = max_delay)) +
+  geom_col(fill = "#2563EB") +
+  geom_text(aes(label = max_delay), hjust = -0.15, size = 3) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  coord_flip() +
+  labs(
+    title = "Maximum Departure Delay by Airline",
+    subtitle = "October 2023",
+    x = NULL,
+    y = "Maximum Delay (Minutes)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.text.y = element_text(face = "bold"),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+American Airlines recorded the highest maximum departure delay (2,596 minutes), followed by JetBlue (2,508 minutes). Southwest Airlines recorded the lowest maximum delay (773 minutes).
+
+These values highlight extreme disruptions rather than typical airline performance.
+
+### Maximum Early Departures
+
+```{r}
+ggplot(q2, aes(x = reorder(airline_name, max_early_departure),
+               y = max_early_departure)) +
+  geom_col(fill = "#0D9488") +
+  geom_text(aes(label = max_early_departure),
+            hjust = -0.15, size = 3) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  coord_flip() +
+  labs(
+    title = "Maximum Early Departure by Airline",
+    subtitle = "October 2023",
+    x = NULL,
+    y = "Minutes Before Scheduled Departure"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.text.y = element_text(face = "bold"),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+Alaska Airlines recorded the earliest departure at 51 minutes ahead of schedule, followed by SkyWest Airlines at 43 minutes. Southwest Airlines recorded the smallest maximum early departure at 19 minutes.
+
+Unlike departure delays, which exceeded 2,500 minutes, early departures were limited to less than one hour across all airlines.
+
+## Airport Departure Performance
+
+While the previous section examined extreme delays across airlines, this section explores average departure delays across airports and airline-airport combinations.
+
+### Airport with the Highest Average Departure Delay
+
+::: {.callout-note appearance="simple" icon="false"}
+## Santa Maria Airport (SMX)
+
+**`r round(q4$avg_delay, 1)` minutes**
+
+Highest average departure delay in October 2023.
+:::
+
+Santa Maria Airport in California recorded the highest average departure delay, at approximately 226 minutes. However, flight volume should also be considered when interpreting this result, as airports with fewer flights may be more sensitive to extreme delays.
+
+### Highest Average Departure Delay by Airline and Airport
+
+```{r}
+ggplot(q5, aes(x = reorder(airline_name, avg_delay),
+               y = avg_delay)) +
+  geom_col(fill = "#2563EB") +
+  geom_text(aes(label = round(avg_delay, 1)),
+            hjust = -0.15, size = 3) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  coord_flip() +
+  labs(
+    title = "Highest Average Airport Delay by Airline",
+    subtitle = "October 2023",
+    x = NULL,
+    y = "Average Departure Delay (Minutes)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.text.y = element_text(face = "bold"),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+American Airlines recorded the highest airport-level average departure delay at South Bend International Airport (506.5 minutes), followed by Allegiant Air at Santa Maria Airport (226.4 minutes).
+
+Southwest Airlines had the lowest maximum airport-level average delay at 18.5 minutes. However, differences in flight frequency should be considered when interpreting these results.
+
+## Flight Cancellations
+
+Flight cancellations represent another form of operational disruption. This section examines the overall cancellation rate and the most frequent cancellation reasons across U.S. airports.
+
+### Overall Flight Cancellations
+
+::: {.callout-note appearance="simple" icon="false"}
+## Cancellation Summary
+
+**Total Cancelled Flights:** `r format(q6a$num_cancelled_flights, big.mark = ",")`
+
+**Cancellation Rate:** `r round(q6a$num_cancelled_flights / 598968 * 100, 2)`%
+:::
+
+Approximately 0.36% of scheduled flights were cancelled in October 2023, indicating that cancellations accounted for a relatively small proportion of overall flight activity.
+
+### Most Frequent Cancellation Reasons Across Airports
+
+```{r}
+#| label: cancellation-reasons
+#| fig-width: 8
+#| fig-height: 5
+
+q6b |>
+  count(cancellation_reason) |>
+  ggplot(aes(x = reorder(cancellation_reason, -n), 
+             y = n, fill = cancellation_reason)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = n), vjust = -0.5, size = 4) +
+  scale_fill_manual(values = c("#2563EB", "#94A3B8", "#0D9488")) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = "Most Frequent Cancellation Reasons Across Airports",
+    subtitle = "October 2023",
+    x = "Cancellation Reason",
+    y = "Number of Airports"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(face = "bold"),
+    legend.position = "none"
+  )
+```
+
+Weather was the leading cancellation reason at 125 airports, followed by carrier-related issues at 105 airports and National Air System issues at 12 airports. These findings suggest that weather and carrier-related disruptions were the most widespread leading causes of flight cancellations.
+
+*Note: Airports with tied leading cancellation reasons are represented in multiple categories.*
+
+## Flight Activity and Trends
+
+This section examines how flight activity varies across days of the week and throughout October 2023 to identify patterns in airline operations.
+
+### Flight Activity by Day of the Week
+
+```{r}
+#| label: weekday-flight-activity
+#| fig-width: 9
+#| fig-height: 5
+
+ggplot(q3, aes(x = reorder(day_name, -num_flights),
+               y = num_flights)) +
+  geom_col(fill = "#2563EB", width = 0.65) +
+  geom_text(aes(label = scales::comma(num_flights)),
+            vjust = -0.5, size = 3.5) +
+  scale_y_continuous(
+    labels = scales::comma,
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Total Flights by Day of the Week",
+    subtitle = "October 2023",
+    x = "Day of the Week",
+    y = "Number of Flights"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(face = "bold")
+  )
+```
+
+Monday recorded the highest total flight activity (99,948 flights), followed by Sunday (98,475 flights), while Saturday recorded the lowest (68,025 flights). However, these differences may partly reflect the unequal number of occurrences of each weekday in October 2023.
+
+### Daily Flight Activity Trends
+
+A three-day moving average is used to smooth short-term fluctuations and identify underlying patterns in daily flight activity throughout October 2023.
+
+```{r}
+#| label: moving-average-flights
+#| fig-width: 10
+#| fig-height: 5
+
+ggplot(q7, aes(x = as.Date(FlightDate), y = avg_flights)) +
+  geom_line(color = "#2563EB", linewidth = 1.2) +
+  geom_point(color = "#2563EB", size = 2) +
+  scale_x_date(date_breaks = "5 days", date_labels = "%b %d") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Three-Day Moving Average of Daily Flights",
+    subtitle = "October 2023",
+    x = "Date",
+    y = "Average Number of Flights"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 16),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+The three-day moving average shows a recurring pattern of increases and decreases in flight activity throughout October. For most of the month, the average remained between 19,000 and 20,000 flights per day. However, flight activity declined sharply during the final week, reaching its lowest point of approximately 18,000 flights on October 30 before increasing slightly on the last day of the month.
+
+## **Limitations**
+
+- **Limited time period:** The dataset covers only October 2023. Therefore, the findings may not reflect airline performance during other months, particularly during holidays, peak travel seasons, or periods of severe weather.
+
+- **Sensitivity to extreme delays:** Maximum departure delays capture the most extreme disruptions experienced by each airline rather than their typical performance. An airline with a high maximum delay is not necessarily less reliable overall.
+
+- **Differences in flight volume:** Average departure delays may be influenced by the number of flights operated at each airport. Airports with fewer flights may record unusually high averages due to a small number of severe delays.
+
+- **Cancellation reasons:** The analysis identifies the most frequent cancellation reason at each airport rather than the total number of cancellations attributed to each reason nationwide.
+
+- **Weekday comparisons:** October 2023 contained more Mondays, Sundays, and Tuesdays than other weekdays. Comparing total flights without accounting for these differences may affect the weekday rankings.
+
+- **Limited explanation of flight activity:** Although the moving average reveals a decline in flight activity toward the end of October, further investigation into airline schedules, passenger demand, and operational conditions would be needed to explain this decline.
+
+## **Conclusion**
+
+The analysis revealed considerable differences in departure performance across U.S. airlines and airports during October 2023. While some airlines experienced departure delays exceeding 2,500 minutes, early departures remained below one hour across all airlines. This highlights the extent to which extreme delays can disrupt scheduled airline operations.
+
+Airport-level performance also varied substantially. American Airlines recorded an average departure delay of 506.5 minutes at South Bend International Airport, demonstrating the importance of examining individual airline-airport combinations rather than evaluating airlines alone.
+
+Despite these delays, cancellations remained relatively uncommon, accounting for only 0.36% of scheduled flights. Weather and carrier-related issues were the most widespread leading cancellation reasons across airports. Flight activity remained relatively stable for most of the month, with recurring fluctuations followed by a noticeable decline during the final week.
+
+Overall, the findings highlight the importance of evaluating airline performance using multiple measures. Maximum delays, average delays, cancellations, and flight activity each capture different aspects of airline operations. Future analysis could incorporate additional months, flight volumes, and delay distributions to provide a more comprehensive assessment of airline reliability and identify recurring operational challenges.

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sheneil McKnight">
+
+<title>Understanding U.S. Airline Performance – U.S. Airline On-Time Performance</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">U.S. Airline On-Time Performance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data Overview</a></li>
+  <li><a href="#airline-departure-performance" id="toc-airline-departure-performance" class="nav-link" data-scroll-target="#airline-departure-performance">Airline Departure Performance</a>
+  <ul class="collapse">
+  <li><a href="#maximum-departure-delays" id="toc-maximum-departure-delays" class="nav-link" data-scroll-target="#maximum-departure-delays">Maximum Departure Delays</a></li>
+  <li><a href="#maximum-early-departures" id="toc-maximum-early-departures" class="nav-link" data-scroll-target="#maximum-early-departures">Maximum Early Departures</a></li>
+  </ul></li>
+  <li><a href="#airport-departure-performance" id="toc-airport-departure-performance" class="nav-link" data-scroll-target="#airport-departure-performance">Airport Departure Performance</a>
+  <ul class="collapse">
+  <li><a href="#airport-with-the-highest-average-departure-delay" id="toc-airport-with-the-highest-average-departure-delay" class="nav-link" data-scroll-target="#airport-with-the-highest-average-departure-delay">Airport with the Highest Average Departure Delay</a></li>
+  <li><a href="#highest-average-departure-delay-by-airline-and-airport" id="toc-highest-average-departure-delay-by-airline-and-airport" class="nav-link" data-scroll-target="#highest-average-departure-delay-by-airline-and-airport">Highest Average Departure Delay by Airline and Airport</a></li>
+  </ul></li>
+  <li><a href="#flight-cancellations" id="toc-flight-cancellations" class="nav-link" data-scroll-target="#flight-cancellations">Flight Cancellations</a>
+  <ul class="collapse">
+  <li><a href="#overall-flight-cancellations" id="toc-overall-flight-cancellations" class="nav-link" data-scroll-target="#overall-flight-cancellations">Overall Flight Cancellations</a></li>
+  <li><a href="#most-frequent-cancellation-reasons-across-airports" id="toc-most-frequent-cancellation-reasons-across-airports" class="nav-link" data-scroll-target="#most-frequent-cancellation-reasons-across-airports">Most Frequent Cancellation Reasons Across Airports</a></li>
+  </ul></li>
+  <li><a href="#flight-activity-and-trends" id="toc-flight-activity-and-trends" class="nav-link" data-scroll-target="#flight-activity-and-trends">Flight Activity and Trends</a>
+  <ul class="collapse">
+  <li><a href="#flight-activity-by-day-of-the-week" id="toc-flight-activity-by-day-of-the-week" class="nav-link" data-scroll-target="#flight-activity-by-day-of-the-week">Flight Activity by Day of the Week</a></li>
+  <li><a href="#daily-flight-activity-trends" id="toc-daily-flight-activity-trends" class="nav-link" data-scroll-target="#daily-flight-activity-trends">Daily Flight Activity Trends</a></li>
+  </ul></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><strong>Limitations</strong></a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><strong>Conclusion</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Understanding U.S. Airline Performance</h1>
+<p class="subtitle lead">An Analysis of Flight Delays, Cancellations, and Flight Activity</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sheneil McKnight </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Airline delays and cancellations can disrupt travel plans, increase operational costs, and affect passenger satisfaction. This project examines U.S. airline on-time performance data to identify patterns in departure delays, cancellations, and daily flight activity.</p>
+<p>Using SQL for data extraction and R for visualization, the analysis explores differences in performance across airlines, airports, and days of the week.</p>
+</section>
+<section id="data-overview" class="level2">
+<h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
+<p>The data used in this project comes from the Airline On-Time Performance dataset published by the U.S. Department of Transportation’s Bureau of Transportation Statistics (BTS).</p>
+<p>The analysis focuses on October 2023 and includes 598,968 flight records across 15 airlines. The dataset contains information on airlines, airports, flight dates, departure delays, and cancellations.</p>
+<p>SQL was used to extract and summarize the data from a MySQL database hosted on AWS RDS, while R was used to visualize the results and communicate key findings.</p>
+<p><strong>Data Source:</strong> <a href="https://www.transtats.bts.gov/">Bureau of Transportation Statistics</a></p>
+</section>
+<section id="airline-departure-performance" class="level2">
+<h2 class="anchored" data-anchor-id="airline-departure-performance">Airline Departure Performance</h2>
+<p>Departure delays provide insight into operational disruptions across airlines. This section compares the maximum departure delays and earliest departures recorded for each airline during October 2023.</p>
+<section id="maximum-departure-delays" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-departure-delays">Maximum Departure Delays</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/max-departure-delay-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>American Airlines recorded the highest maximum departure delay (2,596 minutes), followed by JetBlue (2,508 minutes). Southwest Airlines recorded the lowest maximum delay (773 minutes).</p>
+<p>These values highlight extreme disruptions rather than typical airline performance.</p>
+</section>
+<section id="maximum-early-departures" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-early-departures">Maximum Early Departures</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Alaska Airlines recorded the earliest departure at 51 minutes ahead of schedule, followed by SkyWest Airlines at 43 minutes. Southwest Airlines recorded the smallest maximum early departure at 19 minutes.</p>
+<p>Unlike departure delays, which exceeded 2,500 minutes, early departures were limited to less than one hour across all airlines.</p>
+</section>
+</section>
+<section id="airport-departure-performance" class="level2">
+<h2 class="anchored" data-anchor-id="airport-departure-performance">Airport Departure Performance</h2>
+<p>While the previous section examined extreme delays across airlines, this section explores average departure delays across airports and airline-airport combinations.</p>
+<section id="airport-with-the-highest-average-departure-delay" class="level3">
+<h3 class="anchored" data-anchor-id="airport-with-the-highest-average-departure-delay">Airport with the Highest Average Departure Delay</h3>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Santa Maria Airport (SMX)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>226.4 minutes</strong></p>
+<p>Highest average departure delay in October 2023.</p>
+</div>
+</div>
+<p>Santa Maria Airport in California recorded the highest average departure delay, at approximately 226 minutes. However, flight volume should also be considered when interpreting this result, as airports with fewer flights may be more sensitive to extreme delays.</p>
+</section>
+<section id="highest-average-departure-delay-by-airline-and-airport" class="level3">
+<h3 class="anchored" data-anchor-id="highest-average-departure-delay-by-airline-and-airport">Highest Average Departure Delay by Airline and Airport</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>American Airlines recorded the highest airport-level average departure delay at South Bend International Airport (506.5 minutes), followed by Allegiant Air at Santa Maria Airport (226.4 minutes).</p>
+<p>Southwest Airlines had the lowest maximum airport-level average delay at 18.5 minutes. However, differences in flight frequency should be considered when interpreting these results.</p>
+</section>
+</section>
+<section id="flight-cancellations" class="level2">
+<h2 class="anchored" data-anchor-id="flight-cancellations">Flight Cancellations</h2>
+<p>Flight cancellations represent another form of operational disruption. This section examines the overall cancellation rate and the most frequent cancellation reasons across U.S. airports.</p>
+<section id="overall-flight-cancellations" class="level3">
+<h3 class="anchored" data-anchor-id="overall-flight-cancellations">Overall Flight Cancellations</h3>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cancellation Summary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Total Cancelled Flights:</strong> 2,140</p>
+<p><strong>Cancellation Rate:</strong> 0.36%</p>
+</div>
+</div>
+<p>Approximately 0.36% of scheduled flights were cancelled in October 2023, indicating that cancellations accounted for a relatively small proportion of overall flight activity.</p>
+</section>
+<section id="most-frequent-cancellation-reasons-across-airports" class="level3">
+<h3 class="anchored" data-anchor-id="most-frequent-cancellation-reasons-across-airports">Most Frequent Cancellation Reasons Across Airports</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cancellation-reasons-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Weather was the leading cancellation reason at 125 airports, followed by carrier-related issues at 105 airports and National Air System issues at 12 airports. These findings suggest that weather and carrier-related disruptions were the most widespread leading causes of flight cancellations.</p>
+<p><em>Note: Airports with tied leading cancellation reasons are represented in multiple categories.</em></p>
+</section>
+</section>
+<section id="flight-activity-and-trends" class="level2">
+<h2 class="anchored" data-anchor-id="flight-activity-and-trends">Flight Activity and Trends</h2>
+<p>This section examines how flight activity varies across days of the week and throughout October 2023 to identify patterns in airline operations.</p>
+<section id="flight-activity-by-day-of-the-week" class="level3">
+<h3 class="anchored" data-anchor-id="flight-activity-by-day-of-the-week">Flight Activity by Day of the Week</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/weekday-flight-activity-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Monday recorded the highest total flight activity (99,948 flights), followed by Sunday (98,475 flights), while Saturday recorded the lowest (68,025 flights). However, these differences may partly reflect the unequal number of occurrences of each weekday in October 2023.</p>
+</section>
+<section id="daily-flight-activity-trends" class="level3">
+<h3 class="anchored" data-anchor-id="daily-flight-activity-trends">Daily Flight Activity Trends</h3>
+<p>A three-day moving average is used to smooth short-term fluctuations and identify underlying patterns in daily flight activity throughout October 2023.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/moving-average-flights-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The three-day moving average shows a recurring pattern of increases and decreases in flight activity throughout October. For most of the month, the average remained between 19,000 and 20,000 flights per day. However, flight activity declined sharply during the final week, reaching its lowest point of approximately 18,000 flights on October 30 before increasing slightly on the last day of the month.</p>
+</section>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations"><strong>Limitations</strong></h2>
+<ul>
+<li><p><strong>Limited time period:</strong> The dataset covers only October 2023. Therefore, the findings may not reflect airline performance during other months, particularly during holidays, peak travel seasons, or periods of severe weather.</p></li>
+<li><p><strong>Sensitivity to extreme delays:</strong> Maximum departure delays capture the most extreme disruptions experienced by each airline rather than their typical performance. An airline with a high maximum delay is not necessarily less reliable overall.</p></li>
+<li><p><strong>Differences in flight volume:</strong> Average departure delays may be influenced by the number of flights operated at each airport. Airports with fewer flights may record unusually high averages due to a small number of severe delays.</p></li>
+<li><p><strong>Cancellation reasons:</strong> The analysis identifies the most frequent cancellation reason at each airport rather than the total number of cancellations attributed to each reason nationwide.</p></li>
+<li><p><strong>Weekday comparisons:</strong> October 2023 contained more Mondays, Sundays, and Tuesdays than other weekdays. Comparing total flights without accounting for these differences may affect the weekday rankings.</p></li>
+<li><p><strong>Limited explanation of flight activity:</strong> Although the moving average reveals a decline in flight activity toward the end of October, further investigation into airline schedules, passenger demand, and operational conditions would be needed to explain this decline.</p></li>
+</ul>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion"><strong>Conclusion</strong></h2>
+<p>The analysis revealed considerable differences in departure performance across U.S. airlines and airports during October 2023. While some airlines experienced departure delays exceeding 2,500 minutes, early departures remained below one hour across all airlines. This highlights the extent to which extreme delays can disrupt scheduled airline operations.</p>
+<p>Airport-level performance also varied substantially. American Airlines recorded an average departure delay of 506.5 minutes at South Bend International Airport, demonstrating the importance of examining individual airline-airport combinations rather than evaluating airlines alone.</p>
+<p>Despite these delays, cancellations remained relatively uncommon, accounting for only 0.36% of scheduled flights. Weather and carrier-related issues were the most widespread leading cancellation reasons across airports. Flight activity remained relatively stable for most of the month, with recurring fluctuations followed by a noticeable decline during the final week.</p>
+<p>Overall, the findings highlight the importance of evaluating airline performance using multiple measures. Maximum delays, average delays, cancellations, and flight activity each capture different aspects of airline operations. Future analysis could incorporate additional months, flight volumes, and delay distributions to provide a more comprehensive assessment of airline reliability and identify recurring operational challenges.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "",
+    "text": "Airline delays and cancellations can disrupt travel plans, increase operational costs, and affect passenger satisfaction. This project examines U.S. airline on-time performance data to identify patterns in departure delays, cancellations, and daily flight activity.\nUsing SQL for data extraction and R for visualization, the analysis explores differences in performance across airlines, airports, and days of the week."
+  },
+  {
+    "objectID": "index.html#introduction",
+    "href": "index.html#introduction",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "",
+    "text": "Airline delays and cancellations can disrupt travel plans, increase operational costs, and affect passenger satisfaction. This project examines U.S. airline on-time performance data to identify patterns in departure delays, cancellations, and daily flight activity.\nUsing SQL for data extraction and R for visualization, the analysis explores differences in performance across airlines, airports, and days of the week."
+  },
+  {
+    "objectID": "index.html#data-overview",
+    "href": "index.html#data-overview",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Data Overview",
+    "text": "Data Overview\nThe data used in this project comes from the Airline On-Time Performance dataset published by the U.S. Department of Transportation’s Bureau of Transportation Statistics (BTS).\nThe analysis focuses on October 2023 and includes 598,968 flight records across 15 airlines. The dataset contains information on airlines, airports, flight dates, departure delays, and cancellations.\nSQL was used to extract and summarize the data from a MySQL database hosted on AWS RDS, while R was used to visualize the results and communicate key findings.\nData Source: Bureau of Transportation Statistics"
+  },
+  {
+    "objectID": "index.html#airline-departure-performance",
+    "href": "index.html#airline-departure-performance",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Airline Departure Performance",
+    "text": "Airline Departure Performance\nDeparture delays provide insight into operational disruptions across airlines. This section compares the maximum departure delays and earliest departures recorded for each airline during October 2023.\n\nMaximum Departure Delays\n\n\n\n\n\n\n\n\n\nAmerican Airlines recorded the highest maximum departure delay (2,596 minutes), followed by JetBlue (2,508 minutes). Southwest Airlines recorded the lowest maximum delay (773 minutes).\nThese values highlight extreme disruptions rather than typical airline performance.\n\n\nMaximum Early Departures\n\n\n\n\n\n\n\n\n\nAlaska Airlines recorded the earliest departure at 51 minutes ahead of schedule, followed by SkyWest Airlines at 43 minutes. Southwest Airlines recorded the smallest maximum early departure at 19 minutes.\nUnlike departure delays, which exceeded 2,500 minutes, early departures were limited to less than one hour across all airlines."
+  },
+  {
+    "objectID": "index.html#airport-departure-performance",
+    "href": "index.html#airport-departure-performance",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Airport Departure Performance",
+    "text": "Airport Departure Performance\nWhile the previous section examined extreme delays across airlines, this section explores average departure delays across airports and airline-airport combinations.\n\nAirport with the Highest Average Departure Delay\n\n\n\n\n\n\nNoteSanta Maria Airport (SMX)\n\n\n\n226.4 minutes\nHighest average departure delay in October 2023.\n\n\nSanta Maria Airport in California recorded the highest average departure delay, at approximately 226 minutes. However, flight volume should also be considered when interpreting this result, as airports with fewer flights may be more sensitive to extreme delays.\n\n\nHighest Average Departure Delay by Airline and Airport\n\n\n\n\n\n\n\n\n\nAmerican Airlines recorded the highest airport-level average departure delay at South Bend International Airport (506.5 minutes), followed by Allegiant Air at Santa Maria Airport (226.4 minutes).\nSouthwest Airlines had the lowest maximum airport-level average delay at 18.5 minutes. However, differences in flight frequency should be considered when interpreting these results."
+  },
+  {
+    "objectID": "index.html#flight-cancellations",
+    "href": "index.html#flight-cancellations",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Flight Cancellations",
+    "text": "Flight Cancellations\nFlight cancellations represent another form of operational disruption. This section examines the overall cancellation rate and the most frequent cancellation reasons across U.S. airports.\n\nOverall Flight Cancellations\n\n\n\n\n\n\nNoteCancellation Summary\n\n\n\nTotal Cancelled Flights: 2,140\nCancellation Rate: 0.36%\n\n\nApproximately 0.36% of scheduled flights were cancelled in October 2023, indicating that cancellations accounted for a relatively small proportion of overall flight activity.\n\n\nMost Frequent Cancellation Reasons Across Airports\n\n\n\n\n\n\n\n\n\nWeather was the leading cancellation reason at 125 airports, followed by carrier-related issues at 105 airports and National Air System issues at 12 airports. These findings suggest that weather and carrier-related disruptions were the most widespread leading causes of flight cancellations.\nNote: Airports with tied leading cancellation reasons are represented in multiple categories."
+  },
+  {
+    "objectID": "index.html#flight-activity-and-trends",
+    "href": "index.html#flight-activity-and-trends",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Flight Activity and Trends",
+    "text": "Flight Activity and Trends\nThis section examines how flight activity varies across days of the week and throughout October 2023 to identify patterns in airline operations.\n\nFlight Activity by Day of the Week\n\n\n\n\n\n\n\n\n\nMonday recorded the highest total flight activity (99,948 flights), followed by Sunday (98,475 flights), while Saturday recorded the lowest (68,025 flights). However, these differences may partly reflect the unequal number of occurrences of each weekday in October 2023.\n\n\nDaily Flight Activity Trends\nA three-day moving average is used to smooth short-term fluctuations and identify underlying patterns in daily flight activity throughout October 2023.\n\n\n\n\n\n\n\n\n\nThe three-day moving average shows a recurring pattern of increases and decreases in flight activity throughout October. For most of the month, the average remained between 19,000 and 20,000 flights per day. However, flight activity declined sharply during the final week, reaching its lowest point of approximately 18,000 flights on October 30 before increasing slightly on the last day of the month."
+  },
+  {
+    "objectID": "index.html#limitations",
+    "href": "index.html#limitations",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Limitations",
+    "text": "Limitations\n\nLimited time period: The dataset covers only October 2023. Therefore, the findings may not reflect airline performance during other months, particularly during holidays, peak travel seasons, or periods of severe weather.\nSensitivity to extreme delays: Maximum departure delays capture the most extreme disruptions experienced by each airline rather than their typical performance. An airline with a high maximum delay is not necessarily less reliable overall.\nDifferences in flight volume: Average departure delays may be influenced by the number of flights operated at each airport. Airports with fewer flights may record unusually high averages due to a small number of severe delays.\nCancellation reasons: The analysis identifies the most frequent cancellation reason at each airport rather than the total number of cancellations attributed to each reason nationwide.\nWeekday comparisons: October 2023 contained more Mondays, Sundays, and Tuesdays than other weekdays. Comparing total flights without accounting for these differences may affect the weekday rankings.\nLimited explanation of flight activity: Although the moving average reveals a decline in flight activity toward the end of October, further investigation into airline schedules, passenger demand, and operational conditions would be needed to explain this decline."
+  },
+  {
+    "objectID": "index.html#conclusion",
+    "href": "index.html#conclusion",
+    "title": "Understanding U.S. Airline Performance",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe analysis revealed considerable differences in departure performance across U.S. airlines and airports during October 2023. While some airlines experienced departure delays exceeding 2,500 minutes, early departures remained below one hour across all airlines. This highlights the extent to which extreme delays can disrupt scheduled airline operations.\nAirport-level performance also varied substantially. American Airlines recorded an average departure delay of 506.5 minutes at South Bend International Airport, demonstrating the importance of examining individual airline-airport combinations rather than evaluating airlines alone.\nDespite these delays, cancellations remained relatively uncommon, accounting for only 0.36% of scheduled flights. Weather and carrier-related issues were the most widespread leading cancellation reasons across airports. Flight activity remained relatively stable for most of the month, with recurring fluctuations followed by a noticeable decline during the final week.\nOverall, the findings highlight the importance of evaluating airline performance using multiple measures. Maximum delays, average delays, cancellations, and flight activity each capture different aspects of airline operations. Future analysis could incorporate additional months, flight volumes, and delay distributions to provide a more comprehensive assessment of airline reliability and identify recurring operational challenges."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n\nCode\n1 + 1\n\n\n[1] 2"
+  }
+]
